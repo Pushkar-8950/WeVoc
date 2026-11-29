@@ -559,9 +559,9 @@
 }
 
 .compose-error {
-  border-color: rgba(215,94,94,0.35);
-  background: rgba(215,94,94,0.08);
-  color: #E5A0A0;
+  border-color: var(--error-border);
+  background: var(--error-bg);
+  color: var(--error);
 }
 
 .compose-success {

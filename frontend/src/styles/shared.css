@@ -410,10 +410,10 @@ textarea.field { resize: none; line-height: 1.55; }
 
   border-radius: var(--r-md);
 
-  background: var(--cri-a08);
-  border: 1px solid var(--cri-a20);
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
 
-  color: var(--crimson-xl);
+  color: var(--error);
 
   font-size: 13px;
   font-weight: 600;

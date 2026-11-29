@@ -26,6 +26,9 @@
 
   --green:      #888A8F;
   --amber:      #77797E;
+  --error:      #B42318;
+  --error-bg:   #FEF3F2;
+  --error-border: #FDA29B;
   --accent-ink: #111214;
   --surface:    #202226;
   --border:     #37393E;

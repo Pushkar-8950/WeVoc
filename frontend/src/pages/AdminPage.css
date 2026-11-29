@@ -999,14 +999,14 @@
         10px;
 
     background:
-        rgba(0,0,0,0.04);
+        var(--error-bg);
 
     border:
         1px solid
-        rgba(0,0,0,0.055);
+        var(--error-border);
 
     color:
-        var(--crimson);
+        var(--error);
 
     font-size:
         13px;
