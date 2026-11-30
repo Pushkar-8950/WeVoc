@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import { corsOptions } from "./config/cors.js";
 
 import voiceRouter from "./routes/voice.routes.js";
 import commentRouter from "./routes/comment.routes.js";
@@ -20,26 +21,7 @@ import feedRouter from "./routes/feed.routes.js";
 
 const app = express();
 
-const allowedOrigins = [
-    process.env.CORS_ORIGIN,
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "http://localhost:3000",
-].filter(Boolean);
-
-app.use(
-    cors({
-        origin: (origin, callback) => {
-            // Allow requests with no origin (like mobile apps, curl, Postman)
-            if (!origin || allowedOrigins.includes(origin)) {
-                return callback(null, true);
-            }
-            
-            return callback(new Error("Not allowed by CORS"));
-        },
-        credentials: true,
-    })
-);
+app.use(cors(corsOptions));
 
 app.use(express.json({ limit: "20kb" }));
 app.use(express.urlencoded({ extended: true, limit: "20kb" }));
