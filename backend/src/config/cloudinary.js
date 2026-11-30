@@ -13,7 +13,7 @@ const uploadOnCloudinary = async (localFilePath) => {
         if (!localFilePath) return null;
 
         const response = await cloudinary.uploader.upload(localFilePath, {
-            resource_type: "auto",
+            resource_type: "video",
         });
 
         if (fs.existsSync(localFilePath)) {
@@ -24,13 +24,10 @@ const uploadOnCloudinary = async (localFilePath) => {
 
     } catch (error) {
 
-        console.error("Cloudinary:", error.message, error.http_code, error.error);
-
-        if (localFilePath && fs.existsSync(localFilePath)) {
-            fs.unlinkSync(localFilePath);
-        }
-
+        console.log("CLOUDINARY ERROR:", error);
+        if (fs.existsSync(localFilePath)) fs.unlinkSync(localFilePath);
         throw error;
+
     }
 };
 
